@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head> 
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="style.css">
+	<title>Интернет-магазин смартфонов</title>
+</head>
+<body>
+<header class="header" id="header">
+	<div class="container">
+		<div class="header-flex">
+			<div class="header-flex2">
+				<img class="header-img" src="images/head-logo.png" alt="">
+				<h3 class="header-logo">Cherry</h3>
+			</div>
+			<nav class="header-nav">
+				<ul>
+					<li><a href="index.html" class="nav-link" >Главная</a></li>
+					<li><a href="pages/honor.html" class="nav-link" >Honor</a></li>
+					<li><a href="pages/realme.html" class="nav-link">Realme</a></li>
+					<li><a href="pages/samsung.html" class="nav-link">Samsung</a></li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<div class="intro-block" id="intro">
+	<div class="container">
+		<div class="intro-flex">
+			<div class="intro-image-block">
+				<img class="intro-img" src="images/sharmphone-intro.jpg" alt="">
+			</div>
+			
+			<div class="intro-text-block">
+				<h3 class="intro-h3">Большой выбор!</h3>
+				<h3 class="intro-h3">Высокое качество!</h3>
+				<h3 class="intro-h3">Доступные цены!</h3>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="map-block">
+	<div class="container">
+		<p class="map-p">Наш адрес</p>
+		<iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d77316.05107587873!2d41.360504965139505!3d52.72990794630047!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4139143b9cfe011d%3A0x84dab8189e36a7ff!2z0KLQsNC80LHQvtCyLCDQotCw0LzQsdC-0LLRgdC60LDRjyDQvtCx0Lsu!5e0!3m2!1sru!2sru!4v1798329291267!5m2!1sru!2sru" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+	</div>
+</div>
+
+<div class="form-div" id="servicing">
+	<div class="container">
+		<form id="feedback-form" method="post" action="form.php" novalidate>
+		<h3 class="form-h3">Написать нам</h3>
+			<div class="form-flex">
+				<input type="text" id="input-name" class="input-1" required placeholder="Your Name">
+				<input type="email" id="input-email" class="input-1" required placeholder="Your Email">
+			</div>
+			<textarea id="input-message" class="textarea-form" required placeholder="Write your message"></textarea>
+			<button class="form-btn" type="submit">Отправить</button>
+			<p id="form-result" style="display:none; margin-top:10px; font-size:18px; font-weight:bold;"></p>
+		</form>
+	</div>
+</div>
+
+<footer class="footer">
+	<div class="container">
+		<p class="footer-p">2026 Просто сайт</p>
+	</div>
+</footer>
+
+<script>
+	var form = document.getElementById('feedback-form');
+	var result = document.getElementById('form-result');
+
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+
+		var name = document.getElementById('input-name').value.trim();
+		var email = document.getElementById('input-email').value.trim();
+		var message = document.getElementById('input-message').value.trim();
+		var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+		if (!name || !message) {
+			result.textContent = 'Заполните имя и текст сообщения';
+			result.style.color = 'red';
+		} else if (!emailOk) {
+			result.textContent = 'Некорректный email, попробуйте ещё раз';
+			result.style.color = 'red';
+		} else {
+			result.textContent = 'Письмо отправлено';
+			result.style.color = 'green';
+		}
+		result.style.display = 'block';
+	});
+</script>
+
+</body>
+
+</html>
